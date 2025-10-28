@@ -1,0 +1,22 @@
+ollama:
+  host: http://127.0.0.1:11434
+  model: deepseek-coder:6.7b
+  timeout_seconds: 60
+openrouter:
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-oss-20b:free
+  api_key_env: OPENROUTER_API_KEY
+  timeout_seconds: 60
+huggingface:
+  base_url: https://router.huggingface.co/v1
+  model: openai/gpt-oss-20b:groq
+  api_key_env: HF_TOKEN
+  timeout_seconds: 60
+agent:
+  max_tokens: 2048
+  reflection: true
+  provider: huggingface
+  tool_allowlist: [fs_read, fs_write, fs_list, shell_run, docs_lookup]
+security:
+  shell_blocklist: ["rm", "shutdown", "reboot"]
+  read_only_paths: []
